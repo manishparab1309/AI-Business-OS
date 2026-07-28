@@ -8,9 +8,10 @@ function Dashboard({ onLogout }: DashboardProps){
     return(
        
         <div className="main-container">
-            <Sidebar />
+            <Sidebar onLogout={onLogout} />
             
         <div className="dashboard-container">
+
             <div className="top-navbar">
                 <div>
                     <h1 className="dashboard-title">Dashboard</h1>
@@ -19,13 +20,11 @@ function Dashboard({ onLogout }: DashboardProps){
                 <div className="top-right">
                     <input type="text" placeholder="🔍 Search...." className="search-box" />
 
-                    <button className="notification-btn"></button>
+                    <button className="notification-btn">🔔</button>
 
                     <div className="profile">👤 Admin</div>
                 </div>
             </div>
-
-            <h1 className="dashboard-title">AI Business OS Dashboard</h1>
             
             <div className="cards-container">
 
@@ -57,7 +56,57 @@ function Dashboard({ onLogout }: DashboardProps){
 
              <RevenueChart />
 
-            <button  className="logout-button" onClick= {onLogout}>Logout</button>
+             <div className="orders-section">
+                <h2>Recent Orders</h2>
+
+                <table className="orders-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Product</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#1001</td>
+                            <td>Rahul</td>
+                            <td>Laptop</td>
+                            <td>₹45,000</td>
+                            <td>Completed</td>
+                        </tr>
+
+                        <tr>
+                            <td>#1002</td>
+                            <td>Priya</td>
+                            <td>Mobile</td>
+                            <td>₹22,000</td>
+                            <td>Pending</td>
+                        </tr>
+
+                        <tr>
+                            <td>#1003</td>
+                            <td>Amit</td>
+                            <td>Headphone</td>
+                            <td>₹3,500</td>
+                            <td>Completed</td>
+                        </tr>
+
+                        <tr>
+                            <td>#1004</td>
+                            <td>Sheha</td>
+                            <td>Keyboard</td>
+                            <td>₹2,200</td>
+                            <td>Pending</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+             </div>
+
         </div>
         </div>
     );

@@ -1,5 +1,8 @@
 import "../styles/Sidebar.css";
-function Sidebar()
+type SidebarProps={
+    onLogout:()=> void;
+}
+function Sidebar({ onLogout}: SidebarProps)
 {
     return(
         <div className="sidebar">
@@ -15,7 +18,9 @@ function Sidebar()
             <li>Settings</li>
             </ul>
 
-            <button className="sidebar-logout">Logout</button>
+            <button className="sidebar-logout" 
+            onClick={onLogout}
+            >Logout</button>
         </div>
     );
 }
